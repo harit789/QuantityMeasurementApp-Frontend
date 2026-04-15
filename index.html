@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quanment - Login</title>
+    <title>QuantityMeasurementApp - Login</title>
     <style>
         * {
             margin: 0;
@@ -13,16 +14,15 @@
         }
 
         body {
-            background-color: #f9fafb;
+            background-color: #0f1117;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
-        /* Navbar */
         nav {
-            background: #ffffff;
-            border-bottom: 0.5px solid #e5e7eb;
+            background: #161b27;
+            border-bottom: 0.5px solid #2a2f3e;
             padding: 16px 32px;
             display: flex;
             justify-content: space-between;
@@ -30,33 +30,22 @@
         }
 
         .logo {
-            color: #1db954;
-            font-size: 22px;
+            color: #6c63ff;
+            font-size: 20px;
             font-weight: 600;
             text-decoration: none;
         }
 
         nav a {
-            color: #6b7280;
+            color: #8b8fa8;
             text-decoration: none;
             font-size: 14px;
         }
 
         nav a:hover {
-            color: #1db954;
+            color: #6c63ff;
         }
 
-        /* Banner */
-        .banner {
-            background: #f0fdf4;
-            border-left: 4px solid #1db954;
-            padding: 16px 32px;
-            font-size: 16px;
-            color: #166534;
-            text-align: center;
-        }
-
-        /* Main Content */
         .main {
             flex: 1;
             display: flex;
@@ -65,107 +54,113 @@
             padding: 40px 16px;
         }
 
-        /* Login Card */
         .card {
-            background: #ffffff;
-            border: 0.5px solid #e5e7eb;
-            border-radius: 12px;
+            background: #161b27;
+            border: 0.5px solid #2a2f3e;
+            border-radius: 16px;
             padding: 40px;
             width: 100%;
-            max-width: 420px;
+            max-width: 400px;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            background: #1e1a3a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .card-icon svg {
+            width: 22px;
+            height: 22px;
         }
 
         .card h2 {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 500;
-            color: #111827;
-            margin-bottom: 8px;
+            color: #e8e9f0;
+            margin-bottom: 6px;
         }
 
         .card p {
-            font-size: 14px;
-            color: #6b7280;
+            font-size: 13px;
+            color: #6b6f85;
             margin-bottom: 28px;
         }
 
-        /* Form */
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .form-group label {
             display: block;
-            font-size: 13px;
-            color: #374151;
+            font-size: 12px;
+            color: #6b6f85;
             margin-bottom: 6px;
             font-weight: 500;
+            letter-spacing: 0.3px;
         }
 
         .form-group input {
             width: 100%;
             padding: 10px 14px;
-            border: 0.5px solid #e5e7eb;
+            background: #0f1117;
+            border: 0.5px solid #2a2f3e;
             border-radius: 8px;
             font-size: 14px;
-            color: #111827;
-            background: #f9fafb;
+            color: #e8e9f0;
             outline: none;
             transition: border-color 0.2s;
         }
 
         .form-group input:focus {
-            border-color: #1db954;
-            background: #ffffff;
+            border-color: #6c63ff;
         }
 
-        /* Button */
         .btn-primary {
             width: 100%;
             padding: 11px;
-            background: #1db954;
-            color: #ffffff;
+            background: #6c63ff;
+            color: #fff;
             border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.2s;
-            margin-top: 8px;
-        }
-
-        .btn-primary:hover {
-            background: #17a349;
-        }
-
-        /* Google Button */
-        .btn-google {
-            width: 100%;
-            padding: 11px;
-            background: #ffffff;
-            color: #374151;
-            border: 0.5px solid #e5e7eb;
             border-radius: 8px;
             font-size: 14px;
             font-weight: 500;
             cursor: pointer;
+            margin-top: 8px;
             transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #5a52e0;
+        }
+
+        .btn-google {
+            width: 100%;
+            padding: 11px;
+            background: transparent;
+            color: #c5c7d4;
+            border: 0.5px solid #2a2f3e;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
             margin-top: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
+            transition: background 0.2s;
         }
 
         .btn-google:hover {
-            background: #f9fafb;
+            background: #1e2235;
         }
 
-        .btn-google img {
-            width: 18px;
-            height: 18px;
-        }
-
-        /* Divider */
         .divider {
             display: flex;
             align-items: center;
@@ -176,24 +171,23 @@
         .divider hr {
             flex: 1;
             border: none;
-            border-top: 0.5px solid #e5e7eb;
+            border-top: 0.5px solid #2a2f3e;
         }
 
         .divider span {
             font-size: 12px;
-            color: #9ca3af;
+            color: #4a4e63;
         }
 
-        /* Footer link */
         .footer-link {
             text-align: center;
             margin-top: 24px;
             font-size: 13px;
-            color: #6b7280;
+            color: #6b6f85;
         }
 
         .footer-link a {
-            color: #1db954;
+            color: #6c63ff;
             text-decoration: none;
             font-weight: 500;
         }
@@ -202,120 +196,96 @@
             text-decoration: underline;
         }
 
-        /* Error message */
         .error-msg {
-            background: #fef2f2;
-            border: 0.5px solid #fecaca;
+            background: #2a1a1a;
+            border: 0.5px solid #5c2626;
             border-radius: 8px;
             padding: 10px 14px;
             font-size: 13px;
-            color: #dc2626;
+            color: #f87171;
             margin-bottom: 16px;
             display: none;
         }
     </style>
 </head>
-<body>
 
-    <!-- Navbar -->
+<body>
     <nav>
-        <a href="index.html" class="logo">Quanment</a>
+        <a href="index.html" class="logo">QuantityMeasurementApp</a>
         <a href="signup.html">Sign Up</a>
     </nav>
-
-    <!-- Banner -->
-    <div class="banner">
-        Welcome To Quantity Measurement
-    </div>
-
-    <!-- Main Content -->
     <div class="main">
         <div class="card">
-            <h2>Welcome back</h2>
-            <p>Login to your Quanment account</p>
-
-            <!-- Error Message -->
-            <div class="error-msg" id="errorMsg">
-                Invalid username or password. Please try again.
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#6c63ff" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
             </div>
-
-            <!-- Login Form -->
+            <h2>Welcome back</h2>
+            <p>Sign in to your account to continue</p>
+            <div class="error-msg" id="errorMsg">Invalid username or password.</div>
             <div class="form-group">
                 <label>Username</label>
-                <input type="text" id="username" 
-                       placeholder="Enter your username" />
+                <input type="text" id="username" placeholder="Enter your username" />
             </div>
-
             <div class="form-group">
                 <label>Password</label>
-                <input type="password" id="password" 
-                       placeholder="Enter your password" />
+                <input type="password" id="password" placeholder="••••••••" />
             </div>
-
-            <button class="btn-primary" onclick="handleLogin()">
-                Login
-            </button>
-
+            <button class="btn-primary" onclick="handleLogin()">Sign in</button>
             <div class="divider">
-                <hr /> <span>or</span> <hr />
+                <hr /><span>or</span>
+                <hr />
             </div>
-
-            <!-- Google Login -->
             <button class="btn-google" onclick="handleGoogleLogin()">
-                <img src="https://www.google.com/favicon.ico" alt="Google" />
+                <img src="https://www.google.com/favicon.ico" alt="Google" width="16" height="16" />
                 Continue with Google
             </button>
-
-            <div class="footer-link">
-                Don't have an account? 
-                <a href="signup.html">Sign up</a>
-            </div>
+            <div class="footer-link">Don't have an account? <a href="signup.html">Sign up</a></div>
         </div>
     </div>
-
     <script>
         function handleLogin() {
             const username = document.getElementById('username').value;
             const password = document.getElementById('password').value;
             const errorMsg = document.getElementById('errorMsg');
-
-            if (!username || !password) {
-                errorMsg.style.display = 'block';
-                errorMsg.textContent = 'Please fill in all fields.';
-                return;
-            }
-
-            // Call Spring Boot login API
+            if (!username || !password) { errorMsg.style.display = 'block'; errorMsg.textContent = 'Please fill in all fields.'; return; }
             fetch('http://localhost:8080/auth/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ username, password })
             })
-            .then(res => res.json())
-            .then(data => {
-                if (data.token) {
-                    // Save token to localStorage
-                    localStorage.setItem('token', data.token);
-                    localStorage.setItem('username', data.username);
-                    // Redirect to main app
-                    window.location.href = 'app.html';
-                } else {
-                    errorMsg.style.display = 'block';
-                    errorMsg.textContent = 'Login failed. Please try again.';
-                }
-            })
-            .catch(() => {
-                errorMsg.style.display = 'block';
-                errorMsg.textContent = 'Cannot connect to server.';
-            });
+                .then(res => res.json())
+                .then(data => {
+                    if (data.token) {
+                        localStorage.setItem('token', data.token);
+                        localStorage.setItem('username', data.username);
+                        window.location.href = 'app.html';
+                    } else {
+                        errorMsg.style.display = 'block';
+                        errorMsg.textContent = 'Login failed. Please try again.';
+                    }
+                })
+                .catch(() => { errorMsg.style.display = 'block'; errorMsg.textContent = 'Cannot connect to server.'; });
         }
-
         function handleGoogleLogin() {
-            // Redirect to Spring Boot Google OAuth2
-            window.location.href = 
-                'http://localhost:8080/oauth2/authorization/google';
+            window.location.href = 'http://localhost:8080/oauth2/authorization/google';
         }
-    </script>
 
+        // Handle OAuth2 token from URL
+        window.onload = function () {
+            const params = new URLSearchParams(window.location.search);
+            const token = params.get('token');
+            const username = params.get('username');
+            if (token) {
+                localStorage.setItem('token', token);
+                localStorage.setItem('username', username || 'User');
+                window.location.href = 'app.html';
+            }
+        };
+    </script>
 </body>
+
 </html>

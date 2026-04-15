@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quanment - Sign Up</title>
+    <title>QuantityMeasurementApp - Sign Up</title>
     <style>
         * {
             margin: 0;
@@ -13,15 +14,15 @@
         }
 
         body {
-            background-color: #f9fafb;
+            background-color: #0f1117;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
         nav {
-            background: #ffffff;
-            border-bottom: 0.5px solid #e5e7eb;
+            background: #161b27;
+            border-bottom: 0.5px solid #2a2f3e;
             padding: 16px 32px;
             display: flex;
             justify-content: space-between;
@@ -29,27 +30,20 @@
         }
 
         .logo {
-            color: #1db954;
-            font-size: 22px;
+            color: #6c63ff;
+            font-size: 20px;
             font-weight: 600;
             text-decoration: none;
         }
 
         nav a {
-            color: #6b7280;
+            color: #8b8fa8;
             text-decoration: none;
             font-size: 14px;
         }
 
-        nav a:hover { color: #1db954; }
-
-        .banner {
-            background: #f0fdf4;
-            border-left: 4px solid #1db954;
-            padding: 16px 32px;
-            font-size: 16px;
-            color: #166534;
-            text-align: center;
+        nav a:hover {
+            color: #6c63ff;
         }
 
         .main {
@@ -61,95 +55,110 @@
         }
 
         .card {
-            background: #ffffff;
-            border: 0.5px solid #e5e7eb;
-            border-radius: 12px;
+            background: #161b27;
+            border: 0.5px solid #2a2f3e;
+            border-radius: 16px;
             padding: 40px;
             width: 100%;
-            max-width: 420px;
+            max-width: 400px;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            background: #1e1a3a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .card-icon svg {
+            width: 22px;
+            height: 22px;
         }
 
         .card h2 {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 500;
-            color: #111827;
-            margin-bottom: 8px;
+            color: #e8e9f0;
+            margin-bottom: 6px;
         }
 
         .card p {
-            font-size: 14px;
-            color: #6b7280;
+            font-size: 13px;
+            color: #6b6f85;
             margin-bottom: 28px;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .form-group label {
             display: block;
-            font-size: 13px;
-            color: #374151;
+            font-size: 12px;
+            color: #6b6f85;
             margin-bottom: 6px;
             font-weight: 500;
+            letter-spacing: 0.3px;
         }
 
         .form-group input {
             width: 100%;
             padding: 10px 14px;
-            border: 0.5px solid #e5e7eb;
+            background: #0f1117;
+            border: 0.5px solid #2a2f3e;
             border-radius: 8px;
             font-size: 14px;
-            color: #111827;
-            background: #f9fafb;
+            color: #e8e9f0;
             outline: none;
             transition: border-color 0.2s;
         }
 
         .form-group input:focus {
-            border-color: #1db954;
-            background: #ffffff;
+            border-color: #6c63ff;
         }
 
         .btn-primary {
             width: 100%;
             padding: 11px;
-            background: #1db954;
-            color: #ffffff;
+            background: #6c63ff;
+            color: #fff;
             border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.2s;
-            margin-top: 8px;
-        }
-
-        .btn-primary:hover { background: #17a349; }
-
-        .btn-google {
-            width: 100%;
-            padding: 11px;
-            background: #ffffff;
-            color: #374151;
-            border: 0.5px solid #e5e7eb;
             border-radius: 8px;
             font-size: 14px;
             font-weight: 500;
             cursor: pointer;
+            margin-top: 8px;
             transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #5a52e0;
+        }
+
+        .btn-google {
+            width: 100%;
+            padding: 11px;
+            background: transparent;
+            color: #c5c7d4;
+            border: 0.5px solid #2a2f3e;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
             margin-top: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
+            transition: background 0.2s;
         }
 
-        .btn-google:hover { background: #f9fafb; }
-
-        .btn-google img {
-            width: 18px;
-            height: 18px;
+        .btn-google:hover {
+            background: #1e2235;
         }
 
         .divider {
@@ -162,57 +171,58 @@
         .divider hr {
             flex: 1;
             border: none;
-            border-top: 0.5px solid #e5e7eb;
+            border-top: 0.5px solid #2a2f3e;
         }
 
         .divider span {
             font-size: 12px;
-            color: #9ca3af;
+            color: #4a4e63;
         }
 
         .footer-link {
             text-align: center;
             margin-top: 24px;
             font-size: 13px;
-            color: #6b7280;
+            color: #6b6f85;
         }
 
         .footer-link a {
-            color: #1db954;
+            color: #6c63ff;
             text-decoration: none;
             font-weight: 500;
         }
 
-        .footer-link a:hover { text-decoration: underline; }
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
 
         .error-msg {
-            background: #fef2f2;
-            border: 0.5px solid #fecaca;
+            background: #2a1a1a;
+            border: 0.5px solid #5c2626;
             border-radius: 8px;
             padding: 10px 14px;
             font-size: 13px;
-            color: #dc2626;
+            color: #f87171;
             margin-bottom: 16px;
             display: none;
         }
 
         .success-msg {
-            background: #f0fdf4;
-            border: 0.5px solid #bbf7d0;
+            background: #0f2a1a;
+            border: 0.5px solid #1a5c35;
             border-radius: 8px;
             padding: 10px 14px;
             font-size: 13px;
-            color: #166534;
+            color: #4ade80;
             margin-bottom: 16px;
             display: none;
         }
 
-        /* Password strength indicator */
         .strength-bar {
-            height: 4px;
+            height: 3px;
             border-radius: 2px;
             margin-top: 6px;
-            background: #e5e7eb;
+            background: #2a2f3e;
             overflow: hidden;
         }
 
@@ -225,175 +235,113 @@
 
         .strength-text {
             font-size: 11px;
-            color: #9ca3af;
+            color: #6b6f85;
             margin-top: 4px;
         }
     </style>
 </head>
-<body>
 
-    <!-- Navbar -->
+<body>
     <nav>
-        <a href="index.html" class="logo">Quanment</a>
+        <a href="index.html" class="logo">QuantityMeasurementApp</a>
         <a href="index.html">Login</a>
     </nav>
-
-    <!-- Banner -->
-    <div class="banner">
-        Welcome To Quantity Measurement
-    </div>
-
-    <!-- Main Content -->
     <div class="main">
         <div class="card">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#6c63ff" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+            </div>
             <h2>Create account</h2>
-            <p>Sign up to start using Quanment</p>
-
-            <!-- Messages -->
+            <p>Sign up to start using QuantityMeasurementApp</p>
             <div class="error-msg" id="errorMsg"></div>
             <div class="success-msg" id="successMsg"></div>
-
-            <!-- Signup Form -->
             <div class="form-group">
                 <label>Username</label>
-                <input type="text" id="username"
-                       placeholder="Choose a username" />
+                <input type="text" id="username" placeholder="Choose a username" />
             </div>
-
             <div class="form-group">
                 <label>Password</label>
-                <input type="password" id="password"
-                       placeholder="Choose a password"
-                       oninput="checkStrength(this.value)" />
+                <input type="password" id="password" placeholder="Choose a password"
+                    oninput="checkStrength(this.value)" />
                 <div class="strength-bar">
                     <div class="strength-fill" id="strengthFill"></div>
                 </div>
                 <div class="strength-text" id="strengthText"></div>
             </div>
-
             <div class="form-group">
                 <label>Confirm Password</label>
-                <input type="password" id="confirmPassword"
-                       placeholder="Repeat your password" />
+                <input type="password" id="confirmPassword" placeholder="Repeat your password" />
             </div>
-
-            <button class="btn-primary" onclick="handleSignup()">
-                Create Account
-            </button>
-
+            <button class="btn-primary" onclick="handleSignup()">Create Account</button>
             <div class="divider">
-                <hr /> <span>or</span> <hr />
+                <hr /><span>or</span>
+                <hr />
             </div>
-
-            <!-- Google Signup -->
             <button class="btn-google" onclick="handleGoogleLogin()">
-                <img src="https://www.google.com/favicon.ico" alt="Google" />
+                <img src="https://www.google.com/favicon.ico" alt="Google" width="16" height="16" />
                 Continue with Google
             </button>
-
-            <div class="footer-link">
-                Already have an account?
-                <a href="index.html">Login</a>
-            </div>
+            <div class="footer-link">Already have an account? <a href="index.html">Login</a></div>
         </div>
     </div>
-
     <script>
-        // Password strength checker
         function checkStrength(password) {
             const fill = document.getElementById('strengthFill');
             const text = document.getElementById('strengthText');
-
-            if (password.length === 0) {
-                fill.style.width = '0%';
-                text.textContent = '';
-                return;
-            }
-
+            if (password.length === 0) { fill.style.width = '0%'; text.textContent = ''; return; }
             let strength = 0;
             if (password.length >= 8) strength++;
             if (/[A-Z]/.test(password)) strength++;
             if (/[0-9]/.test(password)) strength++;
             if (/[^A-Za-z0-9]/.test(password)) strength++;
-
             const levels = [
-                { width: '25%', color: '#ef4444', label: 'Weak' },
-                { width: '50%', color: '#f97316', label: 'Fair' },
-                { width: '75%', color: '#eab308', label: 'Good' },
-                { width: '100%', color: '#1db954', label: 'Strong' }
+                { width: '25%', color: '#f87171', label: 'Weak' },
+                { width: '50%', color: '#fb923c', label: 'Fair' },
+                { width: '75%', color: '#facc15', label: 'Good' },
+                { width: '100%', color: '#4ade80', label: 'Strong' }
             ];
-
             const level = levels[strength - 1] || levels[0];
             fill.style.width = level.width;
             fill.style.background = level.color;
             text.textContent = level.label;
             text.style.color = level.color;
         }
-
         function handleSignup() {
             const username = document.getElementById('username').value;
             const password = document.getElementById('password').value;
-            const confirmPassword = 
-                document.getElementById('confirmPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
             const errorMsg = document.getElementById('errorMsg');
             const successMsg = document.getElementById('successMsg');
-
-            // Hide messages
-            errorMsg.style.display = 'none';
-            successMsg.style.display = 'none';
-
-            // Validate
-            if (!username || !password || !confirmPassword) {
-                errorMsg.style.display = 'block';
-                errorMsg.textContent = 'Please fill in all fields.';
-                return;
-            }
-
-            if (password !== confirmPassword) {
-                errorMsg.style.display = 'block';
-                errorMsg.textContent = 'Passwords do not match.';
-                return;
-            }
-
-            if (password.length < 6) {
-                errorMsg.style.display = 'block';
-                errorMsg.textContent = 
-                    'Password must be at least 6 characters.';
-                return;
-            }
-
-            // Call Spring Boot register API
+            errorMsg.style.display = 'none'; successMsg.style.display = 'none';
+            if (!username || !password || !confirmPassword) { errorMsg.style.display = 'block'; errorMsg.textContent = 'Please fill in all fields.'; return; }
+            if (password !== confirmPassword) { errorMsg.style.display = 'block'; errorMsg.textContent = 'Passwords do not match.'; return; }
+            if (password.length < 6) { errorMsg.style.display = 'block'; errorMsg.textContent = 'Password must be at least 6 characters.'; return; }
             fetch('http://localhost:8080/auth/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ username, password })
             })
-            .then(res => res.json())
-            .then(data => {
-                if (data.message === 'User registered successfully!') {
-                    successMsg.style.display = 'block';
-                    successMsg.textContent = 
-                        'Account created! Redirecting to login...';
-                    setTimeout(() => {
-                        window.location.href = 'index.html';
-                    }, 2000);
-                } else {
-                    errorMsg.style.display = 'block';
-                    errorMsg.textContent = 
-                        data.message || 'Registration failed.';
-                }
-            })
-            .catch(() => {
-                errorMsg.style.display = 'block';
-                errorMsg.textContent = 'Cannot connect to server.';
-            });
+                .then(res => res.json())
+                .then(data => {
+                    if (data.message === 'User registered successfully!') {
+                        successMsg.style.display = 'block';
+                        successMsg.textContent = 'Account created! Redirecting to login...';
+                        setTimeout(() => { window.location.href = 'index.html'; }, 2000);
+                    } else {
+                        errorMsg.style.display = 'block';
+                        errorMsg.textContent = data.message || 'Registration failed.';
+                    }
+                })
+                .catch(() => { errorMsg.style.display = 'block'; errorMsg.textContent = 'Cannot connect to server.'; });
         }
-
         function handleGoogleLogin() {
-            window.location.href =
-                'http://localhost:8080/oauth2/authorization/google';
+            window.location.href = 'http://localhost:8080/oauth2/authorization/google';
         }
     </script>
-
 </body>
+
 </html>
